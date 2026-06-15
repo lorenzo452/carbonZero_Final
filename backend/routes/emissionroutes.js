@@ -1,10 +1,20 @@
-const express = require('express');
+const express = require("express");
+
+const {
+  createEmission,
+  getMyEmissions,
+  getEmissionStats,
+  deleteEmission,
+} = require("../controllers/emissioncontroller");
+
 const router = express.Router();
 
-const { createEmission, getEmissions, getStats } = require('../controllers/emissioncontroller');
+router.post("/", createEmission);
 
-router.post('/', createEmission);
-router.get('/', getEmissions);
-router.get('/stats', getStats);
+router.get("/", getMyEmissions);
+
+router.get("/stats", getEmissionStats);
+
+router.delete("/:id", deleteEmission);
 
 module.exports = router;
